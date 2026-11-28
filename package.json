@@ -1,0 +1,13 @@
+{
+  "name": "round-code",
+  "version": "1.0.0",
+  "description": "Circular 2D barcode (concentric rings) encoder and decoder",
+  "type": "module",
+  "scripts": {
+    "test": "node test/run_tests.mjs",
+    "capacity": "node test/capacity.mjs"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0"
+  }
+}

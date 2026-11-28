@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Round Code — 円形2次元バーコード エンコーダ＆デコーダ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="ring outer"></span>
+          <span class="ring mid"></span>
+          <span class="ring dot"></span>
+        </div>
+        <div>
+          <h1>Round Code</h1>
+          <p class="subtitle">同心円リング構造の2次元バーコード — ブラウザ完結型エンコーダ＆デコーダ</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge">依存ゼロ ES Module</span>
+        <span class="badge">GF(256) Reed-Solomon</span>
+        <span class="badge">2 / 4 / 8色対応</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist" aria-label="モード切替">
+      <button id="tab-encode" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-encode">
+        生成（エンコード）
+      </button>
+      <button id="tab-decode" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-decode">
+        読み取り（デコード）
+      </button>
+    </nav>
+
+    <!-- ENCODE PANEL -->
+    <section id="panel-encode" class="tab-panel active" role="tabpanel" aria-labelledby="tab-encode">
+      <div class="grid-two">
+        <div class="card">
+          <h2>データ入力と設定</h2>
+
+          <div class="input-mode-row">
+            <label class="mode-pill">
+              <input type="radio" name="inputMode" value="text" checked />
+              <span>テキスト (UTF-8)</span>
+            </label>
+            <label class="mode-pill">
+              <input type="radio" name="inputMode" value="file" />
+              <span>ファイル (任意バイナリ)</span>
+            </label>
+            <button type="button" id="btn-sample-text" class="btn-link">サンプル文章を入力</button>
+          </div>
+
+          <div id="text-input-wrap">
+            <label for="encode-text" class="field-label">埋め込むテキスト</label>
+            <textarea id="encode-text" rows="6" placeholder="ここにテキストを入力してください（日本語・絵文字・URLなどUTF-8対応）">こんにちは、Round Code！
+同心円状のリングにデータを格納する円形2次元バーコードです。
+360度どの回転角でも同期リングで角度を自動検出し、リード・ソロモン誤り訂正でデータを復元します。</textarea>
+          </div>
+
+          <div id="file-input-wrap" class="hidden">
+            <label for="encode-file" class="field-label">埋め込むファイルを選択</label>
+            <div class="file-drop" id="encode-file-drop">
+              <input type="file" id="encode-file" />
+              <p id="encode-file-label">クリックまたはドラッグ＆ドロップでファイルを選択</p>
+            </div>
+          </div>
+
+          <div class="capacity-box">
+            <div class="capacity-header">
+              <span>容量メーター</span>
+              <span id="capacity-text">0 / 799 バイト (0%)</span>
+            </div>
+            <div class="meter-track">
+              <div id="capacity-bar" class="meter-bar" style="width: 0%"></div>
+            </div>
+            <p id="capacity-error" class="error-text hidden"></p>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control">
+              <label for="opt-colors">色数（情報密度）</label>
+              <select id="opt-colors">
+                <option value="2" selected>2色（白黒・1 bit/cell・最高耐性）</option>
+                <option value="4">4色（黒赤水白・2 bit/cell）</option>
+                <option value="8">8色（RGB8色・3 bit/cell・最大容量）</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <label for="opt-module">モジュール幅: <strong id="val-module">8</strong> px</label>
+              <input type="range" id="opt-module" min="4" max="14" step="2" value="8" />
+            </div>
+
+            <div class="control">
+              <label for="opt-size">画像サイズ</label>
+              <select id="opt-size">
+                <option value="512">512 × 512 px</option>
+                <option value="768">768 × 768 px</option>
+                <option value="1024" selected>1024 × 1024 px（推奨）</option>
+                <option value="1536">1536 × 1536 px</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <label for="opt-ecc">誤り訂正 (RSパリティ)</label>
+              <select id="opt-ecc">
+                <option value="0.15">15%（容量優先）</option>
+                <option value="0.25" selected>25%（標準）</option>
+                <option value="0.35">35%（高耐性）</option>
+                <option value="0.50">50%（最強耐性）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card preview-card">
+          <div class="preview-header">
+            <h2>プレビュー</h2>
+            <button type="button" id="btn-download-png" class="btn-primary">PNG をダウンロード</button>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="encode-canvas" width="1024" height="1024"></canvas>
+          </div>
+          <dl class="meta-grid" id="encode-meta">
+            <div><dt>リング数</dt><dd id="meta-rings">-</dd></div>
+            <div><dt>総セル数</dt><dd id="meta-cells">-</dd></div>
+            <div><dt>RSブロック</dt><dd id="meta-blocks">-</dd></div>
+            <div><dt>生成時間</dt><dd id="meta-time">-</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- DECODE PANEL -->
+    <section id="panel-decode" class="tab-panel" role="tabpanel" aria-labelledby="tab-decode">
+      <div class="grid-two">
+        <div class="card">
+          <h2>画像またはカメラから読み取り</h2>
+
+          <div class="decode-actions">
+            <label class="btn-primary file-btn">
+              画像ファイルを選択
+              <input type="file" id="decode-file" accept="image/*" />
+            </label>
+            <button type="button" id="btn-camera" class="btn-secondary">カメラでスキャン開始</button>
+          </div>
+
+          <div id="decode-dropzone" class="dropzone">
+            <p>ここに PNG / JPEG 画像をドラッグ＆ドロップ（またはクリップボードから貼り付け）</p>
+          </div>
+
+          <div id="camera-wrap" class="camera-wrap hidden">
+            <video id="camera-video" playsinline muted autoplay></video>
+            <div class="camera-guide" aria-hidden="true"></div>
+            <div class="camera-status" id="camera-status">カメラ起動中...</div>
+          </div>
+
+          <div id="decode-preview-wrap" class="decode-preview-wrap hidden">
+            <canvas id="decode-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="preview-header">
+            <h2>デコード結果</h2>
+            <div class="result-buttons">
+              <button type="button" id="btn-copy-result" class="btn-secondary" disabled>テキストをコピー</button>
+              <button type="button" id="btn-download-bin" class="btn-secondary" disabled>バイナリ保存</button>
+            </div>
+          </div>
+
+          <div id="decode-status" class="status-banner status-idle">
+            画像をアップロードするか、カメラで Round Code を映してください。
+          </div>
+
+          <div class="result-area">
+            <label for="decode-output" class="field-label">復元されたデータ</label>
+            <textarea id="decode-output" rows="8" readonly placeholder="ここにデコード結果が表示されます"></textarea>
+          </div>
+
+          <dl class="meta-grid" id="decode-meta">
+            <div><dt>色モード</dt><dd id="dmeta-colors">-</dd></div>
+            <div><dt>データ長</dt><dd id="dmeta-bytes">-</dd></div>
+            <div><dt>リング数</dt><dd id="dmeta-rings">-</dd></div>
+            <div><dt>RS訂正シンボル</dt><dd id="dmeta-rs">-</dd></div>
+            <div><dt>検出回転角</dt><dd id="dmeta-rot">-</dd></div>
+            <div><dt>CRC32 / 時間</dt><dd id="dmeta-crc">-</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLANATION SECTION -->
+    <section class="explain-section">
+      <h2>仕組みと正直な容量の限界</h2>
+      <div class="explain-grid">
+        <article class="card info-card">
+          <h3>1. スケール不変な同心円レイアウト</h3>
+          <p>
+            すべてのリング半径は外側の太い黒ロケータリング半径 <code>R</code> に対する比率で定義されています。
+            中心から順に、<strong>ブルズアイ</strong>（中心特定と射影歪み補正）→
+            <strong>63セル M系列同期リング</strong>（相互相関による360°回転角検出）→
+            <strong>RS保護ヘッダリング</strong>（色数・リング数・データ長・ECC率）→
+            <strong>色キャリブレーションリング</strong>（4/8色モードで実画像の各色重心を学習）→
+            <strong>データリング群</strong>の順に配置しています。
+          </p>
+        </article>
+
+        <article class="card info-card">
+          <h3>2. 誤り訂正とカメラ耐性</h3>
+          <p>
+            データ本体は CRC32 を付与したうえで <strong>GF(256) リード・ソロモン符号</strong>（最大255バイト/ブロック）で符号化し、
+            ブロック間インターリーブ・ホワイトニング（XORマスク）・リング間シャッフルを施しています。
+            デコーダは外側リングへの<strong>楕円フィッティング</strong>とブルズアイ中心を用いた<strong>ベルトラミ・クライン射影変換</strong>により、
+            任意の回転・拡大縮小・背景余白・軽い斜め撮影（透視歪み）に対応します。
+          </p>
+        </article>
+
+        <article class="card info-card">
+          <h3>3. 正直な容量と物理的限界</h3>
+          <p>
+            バーコードの容量は最終的に「カメラや印刷が識別できるセル数」で決まります。
+            同じ正方形領域に内接する円の面積は <strong>π/4 ≈ 78.5%</strong> のため、
+            <strong>白黒2色同士の同モジュール比較では標準QRコードより容量が少なくなります</strong>
+            （例: 1024px・module 8px で Round 2色は 799B、標準QR Ver.25 M は 997B）。
+            多色化すれば理論上最大 <code>log₂(色数)</code> 倍（4色で最大2倍・8色で最大3倍）に増えますが、
+            色数が増えるほど照明ムラ・ぼけ・JPEG圧縮に対するマージンは厳しくなります。
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Round Code — Pure ES Module (<code>roundcode.js</code>) / ローカル処理のみ（サーバーへ画像やデータは送信されません）</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

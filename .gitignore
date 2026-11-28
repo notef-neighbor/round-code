@@ -1,0 +1,5 @@
+node_modules/
+.venv/
+agy.log
+AGY_PROMPT.txt
+.DS_Store
