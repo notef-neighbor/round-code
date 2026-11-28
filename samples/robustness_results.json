@@ -28,7 +28,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "0",
-      "detail": "37ms, rot=226.5°"
+      "detail": "36ms, rot=226.5°"
     },
     {
       "transform": "scale_60pct",
@@ -36,7 +36,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "0",
-      "detail": "38ms, rot=360.0°"
+      "detail": "41ms, rot=360.0°"
     },
     {
       "transform": "scale_150pct",
@@ -44,7 +44,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "0",
-      "detail": "49ms, rot=359.6°"
+      "detail": "53ms, rot=359.6°"
     },
     {
       "transform": "gray_offcenter",
@@ -52,7 +52,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "0",
-      "detail": "101ms, rot=359.9°"
+      "detail": "65ms, rot=359.9°"
     },
     {
       "transform": "blur_sigma1.0",
@@ -60,7 +60,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "0",
-      "detail": "40ms, rot=360.0°"
+      "detail": "39ms, rot=360.0°"
     },
     {
       "transform": "blur_sigma1.5",
@@ -68,7 +68,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "0",
-      "detail": "52ms, rot=360.0°"
+      "detail": "44ms, rot=360.0°"
     },
     {
       "transform": "jpeg_q70",
@@ -76,7 +76,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "0",
-      "detail": "41ms, rot=0.8°"
+      "detail": "59ms, rot=0.8°"
     },
     {
       "transform": "bright_0.8x",
@@ -84,7 +84,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "0",
-      "detail": "37ms, rot=359.0°"
+      "detail": "47ms, rot=359.0°"
     },
     {
       "transform": "noise_sigma8",
@@ -92,7 +92,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "0",
-      "detail": "56ms, rot=360.0°"
+      "detail": "59ms, rot=360.0°"
     },
     {
       "transform": "perspective",
@@ -100,7 +100,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "0",
-      "detail": "48ms, rot=359.5°"
+      "detail": "43ms, rot=359.5°"
     },
     {
       "transform": "occlude_blotch",
@@ -108,7 +108,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "57",
-      "detail": "44ms, rot=359.0°"
+      "detail": "58ms, rot=359.0°"
     },
     {
       "transform": "combo_photo",
@@ -116,7 +116,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "0",
-      "detail": "65ms, rot=331.0°"
+      "detail": "63ms, rot=331.0°"
     },
     {
       "transform": "blur_sigma2.2",
@@ -124,7 +124,7 @@
       "payloadBytes": 799,
       "ok": true,
       "rsCorr": "0",
-      "detail": "42ms, rot=0.0°"
+      "detail": "39ms, rot=0.0°"
     },
     {
       "transform": "rot_17deg",
@@ -132,7 +132,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "0",
-      "detail": "43ms, rot=342.5°"
+      "detail": "39ms, rot=342.5°"
     },
     {
       "transform": "rot_133deg",
@@ -140,7 +140,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "0",
-      "detail": "41ms, rot=226.5°"
+      "detail": "43ms, rot=226.5°"
     },
     {
       "transform": "scale_60pct",
@@ -148,7 +148,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "0",
-      "detail": "42ms, rot=359.9°"
+      "detail": "46ms, rot=359.9°"
     },
     {
       "transform": "scale_150pct",
@@ -156,7 +156,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "0",
-      "detail": "54ms, rot=359.6°"
+      "detail": "49ms, rot=359.6°"
     },
     {
       "transform": "gray_offcenter",
@@ -172,7 +172,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "0",
-      "detail": "44ms, rot=360.0°"
+      "detail": "47ms, rot=360.0°"
     },
     {
       "transform": "blur_sigma1.5",
@@ -180,7 +180,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "0",
-      "detail": "44ms, rot=360.0°"
+      "detail": "46ms, rot=360.0°"
     },
     {
       "transform": "jpeg_q70",
@@ -188,7 +188,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "0",
-      "detail": "53ms, rot=0.9°"
+      "detail": "45ms, rot=0.9°"
     },
     {
       "transform": "bright_0.8x",
@@ -196,7 +196,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "0",
-      "detail": "35ms, rot=359.0°"
+      "detail": "40ms, rot=359.0°"
     },
     {
       "transform": "noise_sigma8",
@@ -204,7 +204,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "0",
-      "detail": "56ms, rot=0.1°"
+      "detail": "60ms, rot=0.1°"
     },
     {
       "transform": "perspective",
@@ -212,7 +212,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "0",
-      "detail": "36ms, rot=359.6°"
+      "detail": "44ms, rot=359.6°"
     },
     {
       "transform": "occlude_blotch",
@@ -220,7 +220,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "104",
-      "detail": "38ms, rot=359.0°"
+      "detail": "40ms, rot=359.0°"
     },
     {
       "transform": "combo_photo",
@@ -228,7 +228,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "0",
-      "detail": "64ms, rot=331.0°"
+      "detail": "70ms, rot=331.0°"
     },
     {
       "transform": "blur_sigma2.2",
@@ -236,7 +236,7 @@
       "payloadBytes": 1583,
       "ok": true,
       "rsCorr": "0",
-      "detail": "46ms, rot=0.0°"
+      "detail": "50ms, rot=0.0°"
     },
     {
       "transform": "rot_17deg",
@@ -244,7 +244,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "0",
-      "detail": "40ms, rot=342.5°"
+      "detail": "45ms, rot=342.5°"
     },
     {
       "transform": "rot_133deg",
@@ -252,7 +252,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "0",
-      "detail": "49ms, rot=226.5°"
+      "detail": "60ms, rot=226.5°"
     },
     {
       "transform": "scale_60pct",
@@ -268,7 +268,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "0",
-      "detail": "54ms, rot=359.6°"
+      "detail": "58ms, rot=359.6°"
     },
     {
       "transform": "gray_offcenter",
@@ -276,7 +276,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "0",
-      "detail": "62ms, rot=359.9°"
+      "detail": "50ms, rot=359.9°"
     },
     {
       "transform": "blur_sigma1.0",
@@ -284,7 +284,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "0",
-      "detail": "47ms, rot=0.0°"
+      "detail": "56ms, rot=0.0°"
     },
     {
       "transform": "blur_sigma1.5",
@@ -292,7 +292,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "0",
-      "detail": "46ms, rot=0.0°"
+      "detail": "51ms, rot=0.0°"
     },
     {
       "transform": "jpeg_q70",
@@ -300,7 +300,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "0",
-      "detail": "48ms, rot=0.8°"
+      "detail": "58ms, rot=0.8°"
     },
     {
       "transform": "bright_0.8x",
@@ -308,7 +308,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "0",
-      "detail": "44ms, rot=359.0°"
+      "detail": "41ms, rot=359.0°"
     },
     {
       "transform": "noise_sigma8",
@@ -316,7 +316,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "0",
-      "detail": "57ms, rot=0.1°"
+      "detail": "61ms, rot=0.1°"
     },
     {
       "transform": "perspective",
@@ -324,7 +324,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "0",
-      "detail": "40ms, rot=359.6°"
+      "detail": "43ms, rot=359.6°"
     },
     {
       "transform": "occlude_blotch",
@@ -332,7 +332,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "148",
-      "detail": "40ms, rot=359.0°"
+      "detail": "39ms, rot=359.0°"
     },
     {
       "transform": "combo_photo",
@@ -340,7 +340,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "0",
-      "detail": "70ms, rot=331.0°"
+      "detail": "61ms, rot=331.0°"
     },
     {
       "transform": "blur_sigma2.2",
@@ -348,7 +348,7 @@
       "payloadBytes": 2379,
       "ok": true,
       "rsCorr": "0",
-      "detail": "46ms, rot=0.0°"
+      "detail": "54ms, rot=0.0°"
     }
   ]
 }

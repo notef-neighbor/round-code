@@ -3,3 +3,5 @@ node_modules/
 agy.log
 AGY_PROMPT.txt
 .DS_Store
+mytest/
+agy.log
